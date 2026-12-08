@@ -1,4 +1,5 @@
 @if (@X)==(@Y) @end /* tts: text to speech. nkcmd package, JScript build, ABI 1..1
+@rem nkcmd-features: say voices wav
 @if not defined NKCMD_VER (@echo tts - part of nkcmd. Install it with: nkcmd pm add tts>&2&@echo.>&2&@"%WinDir%\System32\cscript.exe" //nologo //E:JScript "%~f0" tts --help 1>&2&@"%WinDir%\System32\cmd.exe" /D /C exit /b -1&@goto :eof)
 @set /a ".tts.bad=((NKCMD_VER-1)|(1-NKCMD_VER))>>31"
 @if not "%.tts.bad%" == "0" (@set ".tts.bad="&@echo tts: needs nkcmd ABI 1, this nkcmd has ABI %NKCMD_VER%>&2&@"%WinDir%\System32\cmd.exe" /D /C exit /b -5&@goto :eof)
